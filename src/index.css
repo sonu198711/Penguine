@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #FAF9F6;
+  --color-paper-warm: #F5F2EB;
+  --color-ink: #141413;
+  --color-ink-muted: #57534E;
+  --color-hairline: #E7E3DA;
+  --color-vermilion: #E85A1B;
+  --color-vermilion-hover: #CF4B11;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.book-shadow {
+  box-shadow:
+    0 10px 24px -10px rgba(20, 20, 19, 0.22),
+    0 4px 10px -4px rgba(20, 20, 19, 0.12),
+    inset 2px 0 4px rgba(255, 255, 255, 0.18);
+}
+
+.book-shadow-hover {
+  box-shadow:
+    0 20px 36px -12px rgba(20, 20, 19, 0.28),
+    0 8px 16px -6px rgba(20, 20, 19, 0.14),
+    inset 2px 0 4px rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
